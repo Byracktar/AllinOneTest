@@ -1,4 +1,51 @@
-venv/
+# Bu komutu tek parça yapıştır: .gitignore dosyasını komple yazar
+cat > .gitignore << 'EOF'
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+
+# Virtual env
+venv/
+.venv/
+env/
+ENV/
+
+# Environment / secrets
 .env
+.env.*
+*.env
+.envrc
+
+# Django
+*.sqlite3
+db.sqlite3
+media/
+staticfiles/        # collectstatic çıktısı
+# Eğer build edilen frontend'i ayrı bir klasöre alıyorsan (örn. frontend/dist)
+dist/
+build/
+
+# Test/coverage
+.coverage
+htmlcov/
+.tox/
+.pytest_cache/
+.cache/
+coverage.xml
+
+# Linters / type checkers
+.mypy_cache/
+.pyre/
+.ruff_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
