@@ -74,8 +74,12 @@ WSGI_APPLICATION = 'testallinone.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',   # ✅ PostgreSQL için
+        'NAME': 'testallinonedb',        # senin DB adın
+        'USER': 'postgres',        # senin DB kullanıcın
+        'PASSWORD': 'testallinonedb',    # şifre
+        'HOST': '127.0.0.1',  # yerel PostgreSQL için genelde 127.0.0.1
+        'PORT': '5432',       # varsayılan port
     }
 }
 
